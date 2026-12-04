@@ -75,7 +75,7 @@ window.PORTFOLIO = {
     {
       "id": "suf-create",
       "title": "Suf Create",
-      "category": "Branding & Logo",
+      "category": "Marketing",
       "subtitle": "Logo Design",
       "description": "ผลงานออกแบบโลโก้และอัตลักษณ์สำหรับ Suf Create",
       "visual": "suf-create",
@@ -987,6 +987,13 @@ window.PORTFOLIO = {
           "title": "Motion",
           "label": "",
           "description": "งาน Motion Graphic สำหรับนำเสนอขึ้นจอภายในพื้นที่จัดกิจกรรม",
+          "items": []
+        },
+        {
+          "id": "behind-the-scene",
+          "title": "Behind The Scene",
+          "label": "",
+          "description": "ภาพและวิดีโอเบื้องหลังการเตรียมงาน การผลิต และบรรยากาศภายในกิจกรรม",
           "items": []
         }
       ],
