@@ -993,8 +993,25 @@ window.PORTFOLIO = {
           "id": "behind-the-scene",
           "title": "Behind The Scene",
           "label": "",
-          "description": "ภาพและวิดีโอเบื้องหลังการเตรียมงาน การผลิต และบรรยากาศภายในกิจกรรม",
-          "items": []
+          "description": "ภาพบรรยากาศหน้างาน การมีส่วนร่วมของผู้เข้าร่วมกิจกรรม และช่วงประกาศผลการแข่งขัน",
+          "items": [
+            {
+              "type": "album",
+              "title": "Event Highlights",
+              "images": [
+                { "src": "media-wuthering-waves-bts-01.jpg", "alt": "Wuthering Waves — Event entrance and attendee queue" },
+                { "src": "media-wuthering-waves-bts-02.jpg", "alt": "Wuthering Waves — Gaming area and event atmosphere" },
+                { "src": "media-wuthering-waves-bts-03.jpg", "alt": "Wuthering Waves — On-site character display and motorcycle installation" },
+                { "src": "media-wuthering-waves-bts-04.jpg", "alt": "Wuthering Waves — Participant registration activity" },
+                { "src": "media-wuthering-waves-bts-05.jpg", "alt": "Wuthering Waves — Participant holding an event activity card" },
+                { "src": "media-wuthering-waves-bts-06.jpg", "alt": "Wuthering Waves — Tournament champion and event prizes" },
+                { "src": "media-wuthering-waves-bts-07.jpg", "alt": "Wuthering Waves — Tournament second-place winner" },
+                { "src": "media-wuthering-waves-bts-08.jpg", "alt": "Wuthering Waves — Tournament third-place winner" },
+                { "src": "media-wuthering-waves-bts-09.jpg", "alt": "Wuthering Waves — Prize recipients and event participants" },
+                { "src": "media-wuthering-waves-bts-10.jpg", "alt": "Wuthering Waves — Closing group photo at the event" }
+              ]
+            }
+          ]
         }
       ],
       "gallery": [],
