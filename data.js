@@ -1095,13 +1095,41 @@ window.PORTFOLIO = {
     {
       "id": "ei-charge",
       "title": "EI Charge",
-      "category": "Graphic & Key Visual",
-      "subtitle": "Graphic & Key Visual",
-      "description": "A space for campaign visuals and digital communication design.",
+      "category": "Marketing",
+      "subtitle": "Marketing & Brand Communication",
+      "description": "งานการตลาดและการสื่อสารแบรนด์สำหรับโซลูชันสถานีชาร์จรถยนต์ไฟฟ้า",
       "visual": "charge",
       "mark": "EI",
-      "image": null,
-      "gallery": [],
+      "image": "assets/works/Marketing/EI%20Charge/EI%20Charge.jpg",
+      "gallery": [
+        {
+          "src": "assets/works/Marketing/EI%20Charge/EI%20Charge.jpg",
+          "alt": "EI Charge"
+        }
+      ],
+      "overview": null,
+      "context": null,
+      "challenge": null,
+      "role": null,
+      "approach": null,
+      "deliverables": [],
+      "results": null
+    },
+    {
+      "id": "ctms-ev-solutions",
+      "title": "CTMS EV Solutions",
+      "category": "Marketing",
+      "subtitle": "Marketing & Brand Communication",
+      "description": "งานการตลาดและการสื่อสารแบรนด์สำหรับธุรกิจเทคโนโลยีและโซลูชัน EV Charger",
+      "visual": "ctms-ev",
+      "mark": "CTMS",
+      "image": "assets/works/Marketing/CTMS%20EV%20Solutions/CTMS%20EV%20Solutions.jpg",
+      "gallery": [
+        {
+          "src": "assets/works/Marketing/CTMS%20EV%20Solutions/CTMS%20EV%20Solutions.jpg",
+          "alt": "CTMS EV Solutions"
+        }
+      ],
       "overview": null,
       "context": null,
       "challenge": null,
