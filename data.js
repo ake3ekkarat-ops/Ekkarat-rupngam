@@ -979,7 +979,8 @@ window.PORTFOLIO = {
           "description": "Roll-up artwork สำหรับจุดกิจกรรม จุดลงทะเบียน และข้อมูลภายในพื้นที่จัดงาน",
           "items": [
             { "type": "image", "title": "Roll-up", "src": "media-wuthering-waves-rollup-challenges.png", "alt": "Wuthering Waves — Roll-up artwork for event challenges" },
-            { "type": "image", "title": "Roll-up", "src": "media-wuthering-waves-rollup-registration.png", "alt": "Wuthering Waves — Roll-up artwork for registration and PDPA information" }
+            { "type": "image", "title": "Roll-up", "src": "media-wuthering-waves-rollup-registration.png", "alt": "Wuthering Waves — Roll-up artwork for registration and PDPA information" },
+            { "type": "image", "title": "Backdrop", "src": "media-wuthering-waves-backdrop.png", "alt": "Wuthering Waves — Backdrop artwork for on-site event production" }
           ]
         },
         {
@@ -993,11 +994,11 @@ window.PORTFOLIO = {
           "id": "behind-the-scene",
           "title": "Behind The Scene",
           "label": "",
-          "description": "ภาพบรรยากาศหน้างาน การมีส่วนร่วมของผู้เข้าร่วมกิจกรรม และช่วงประกาศผลการแข่งขัน",
+          "description": "ภาพการนำ Key Visual และอาร์ตเวิร์กที่ออกแบบในฐานะฟรีแลนซ์ไปผลิตและติดตั้งใช้งานจริงภายในพื้นที่จัดกิจกรรม โดยภาพหน้างานได้รับจากผู้จัดงาน",
           "items": [
             {
               "type": "album",
-              "title": "Event Highlights",
+              "title": "On-site Design & Production",
               "images": [
                 { "src": "media-wuthering-waves-bts-01.jpg", "alt": "Wuthering Waves — Event entrance and attendee queue" },
                 { "src": "media-wuthering-waves-bts-02.jpg", "alt": "Wuthering Waves — Gaming area and event atmosphere" },
