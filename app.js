@@ -123,11 +123,17 @@
     const motion = window.matchMedia('(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)');
     banner.insertAdjacentHTML('afterbegin', `<div class="hero-circuit" aria-hidden="true">
       <svg viewBox="0 0 280 180" fill="none" focusable="false">
-        <path d="M128 90H94L70 66H24 M128 80L105 57H85L64 36H36 M128 100L104 124H72L50 146H22"/>
-        <path d="M152 90H190L214 66H256 M152 80L175 57H198L219 36H244 M152 100L176 124H204L226 146H258"/>
-        <circle cx="140" cy="90" r="8"/>
-        <circle cx="24" cy="66" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="22" cy="146" r="3"/>
-        <circle cx="256" cy="66" r="3"/><circle cx="244" cy="36" r="3"/><circle cx="258" cy="146" r="3"/>
+        <defs>
+          <linearGradient id="hero-water-gradient">
+            <stop stop-color="#b481ff" stop-opacity="0"/>
+            <stop offset=".42" stop-color="#b481ff" stop-opacity=".8"/>
+            <stop offset=".68" stop-color="#8eeaff" stop-opacity=".85"/>
+            <stop offset="1" stop-color="#8eeaff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 103C59 153 82 72 140 89S223 131 280 65"/>
+        <path d="M0 113C59 161 85 82 141 98S223 139 280 75" opacity=".45"/>
+        <path d="M0 95C57 141 82 62 139 80S225 121 280 54" opacity=".32"/>
       </svg>
     </div>`);
     const circuit = banner.querySelector('.hero-circuit');
