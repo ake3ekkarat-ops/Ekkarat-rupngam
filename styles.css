@@ -800,6 +800,13 @@ a.contact-channel:hover { border-color: var(--secondary); background: #221d4580;
 @media (max-width: 600px) { .soft-skills-list { grid-template-columns: minmax(0, 1fr); } .soft-skills-list li { padding: 16px; } }
 
 /* Thai banner copy: comfortable wrapping and clear hierarchy. */
+.signature[lang="th"] {
+  font-family: "Mali", "Noto Sans Thai", cursive;
+  font-size: clamp(28px, 5vw, 46px);
+  letter-spacing: normal;
+  line-height: 1.5;
+  transform: rotate(-7deg);
+}
 .hero-copy .role[lang="th"] { font-size: clamp(17px, 1.5vw, 21px); font-weight: 600; line-height: 1.65; max-width: 480px; text-wrap: balance; }
 .hero-copy .description[lang="th"] { font-size: 14px; line-height: 1.95; max-width: 460px; }
 @media (max-width: 650px) {
