@@ -134,6 +134,11 @@
         <path d="M0 103C59 153 82 72 140 89S223 131 280 65"/>
         <path d="M0 113C59 161 85 82 141 98S223 139 280 75" opacity=".45"/>
         <path d="M0 95C57 141 82 62 139 80S225 121 280 54" opacity=".32"/>
+        <g opacity=".68">
+          <path d="M73 111L57 126H34 M106 90L92 74H66 M168 99L184 116H214 M203 105L220 89H245"/>
+          <circle cx="34" cy="126" r="2.5"/><circle cx="66" cy="74" r="2.5"/>
+          <circle cx="214" cy="116" r="2.5"/><circle cx="245" cy="89" r="2.5"/>
+        </g>
       </svg>
     </div>`);
     const circuit = banner.querySelector('.hero-circuit');
