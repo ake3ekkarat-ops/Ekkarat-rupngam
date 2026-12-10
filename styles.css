@@ -285,7 +285,7 @@ body:has(.hero-stage) {
 }
 .collaborator-group-count { white-space: nowrap; }
 .collaborator-group .collaborator-logos {
-  justify-content: flex-start;
+  justify-content: center;
   margin: 0;
 }
 .collaborator-logos--large .brand-logo-tile {
