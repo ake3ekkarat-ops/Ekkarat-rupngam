@@ -94,6 +94,7 @@ body:has(.hero-stage) {
 /* Hero artwork supplied by the portfolio owner. */
 .hero .hero-stage {
   min-height: clamp(350px, 53vw, 660px);
+  isolation: isolate;
   display: flex;
   align-items: center;
   background: url("media-cc249af9efb0.png") center / cover no-repeat;
@@ -107,17 +108,19 @@ body:has(.hero-stage) {
   height: 100%;
   pointer-events: none;
   fill: none;
-  color: #e3b5ff;
+  color: #a855f7;
+  mix-blend-mode: screen;
+  opacity: .58;
 }
 .hero-neon path {
   stroke: currentColor;
-  stroke-width: 3;
+  stroke-width: 7;
   stroke-linecap: round;
   stroke-dasharray: .12 1;
-  filter: drop-shadow(0 0 6px currentColor) drop-shadow(0 0 12px currentColor);
+  filter: blur(4px) drop-shadow(0 0 8px currentColor);
   animation: hero-neon-trace 8s ease-in-out infinite alternate;
 }
-.hero-neon path + path { color: #9ceeff; animation-direction: alternate-reverse; }
+.hero-neon path + path { color: #19adf0; animation-direction: alternate-reverse; }
 .hero-neon-paused .hero-neon path { animation-play-state: paused; }
 @keyframes hero-neon-trace {
   from { stroke-dashoffset: 0; }
