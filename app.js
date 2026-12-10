@@ -119,40 +119,6 @@
   }
   function education(){return `<section class="section container"><div class="background-grid"><div class="background-intro"><span class="eyebrow accent">EDUCATION & SKILLS</span><h2>My Background</h2><p>A thoughtful mix of visual communication, digital design and creative problem-solving.</p><div class="info-block"><div class="info-label">${icon('education')}<h3>Education</h3></div><p>${esc(profile.education||'Education details to be added.')} ${profile.education?'':'<span lang="th">รอเพิ่มข้อมูลการศึกษาที่ตรวจสอบแล้ว</span>'}</p></div><div class="info-block"><div class="info-label">${icon('brand')}<h3>Professional background</h3></div>${professionalExperience()}</div></div><div><div class="info-block"><h3>Design skills</h3><div class="tag-list">${profile.skills.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')}</div></div><div class="info-block"><h3>Software & tools</h3><div class="tag-list">${profile.tools.map(softwareTag).join('')}</div></div><p class="muted" style="font-size:11px;margin-top:22px">From the first idea to the last detail.<br><span lang="th">เชื่อมไอเดีย งานออกแบบ และการสื่อสารเข้าด้วยกัน</span></p></div></div></section>`}
   function processSection(){return `<section class="section process-section process-showcase"><div class="container"><div class="process-intro"><span class="eyebrow accent">HOW I WORK</span><h2 lang="th">กระบวนการทำงานสร้างสรรค์ของฉัน</h2><p lang="th">จากกลยุทธ์และแนวคิด สู่การสร้างสรรค์ผลงานที่ตอบโจทย์ทั้งด้านการออกแบบและเป้าหมายทางธุรกิจ</p></div><div class="process-card-grid">${steps.map((s,i)=>`<article class="process-card"><div class="process-card-icon">${icon(s.icon)}</div><div class="process-card-copy"><span class="step-number">${String(i+1).padStart(2,'0')}</span><h3>${esc(s.title)}</h3><p lang="th">${esc(s.thai)}</p></div></article>`).join('')}</div></div></section>`}
-  function bindHeroCircuit(banner) {
-    const motion = window.matchMedia('(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)');
-    banner.insertAdjacentHTML('afterbegin', `<div class="hero-circuit" aria-hidden="true">
-      <svg viewBox="0 0 280 180" fill="none" focusable="false">
-        <defs>
-          <linearGradient id="hero-water-gradient">
-            <stop stop-color="#b481ff" stop-opacity="0"/>
-            <stop offset=".42" stop-color="#b481ff" stop-opacity=".8"/>
-            <stop offset=".68" stop-color="#8eeaff" stop-opacity=".85"/>
-            <stop offset="1" stop-color="#8eeaff" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <path d="M0 103C59 153 82 72 140 89S223 131 280 65"/>
-        <path d="M0 113C59 161 85 82 141 98S223 139 280 75" opacity=".45"/>
-        <path d="M0 95C57 141 82 62 139 80S225 121 280 54" opacity=".32"/>
-        <g opacity=".68">
-          <path d="M73 111L57 126H34 M106 90L92 74H66 M168 99L184 116H214 M203 105L220 89H245"/>
-          <circle cx="34" cy="126" r="2.5"/><circle cx="66" cy="74" r="2.5"/>
-          <circle cx="214" cy="116" r="2.5"/><circle cx="245" cy="89" r="2.5"/>
-        </g>
-      </svg>
-    </div>`);
-    const circuit = banner.querySelector('.hero-circuit');
-    banner.addEventListener('pointermove', (event) => {
-      if (event.pointerType !== 'mouse' || !motion.matches) return;
-      const bounds = banner.getBoundingClientRect();
-      circuit.style.setProperty('--circuit-x', `${event.clientX - bounds.left}px`);
-      circuit.style.setProperty('--circuit-y', `${event.clientY - bounds.top}px`);
-      circuit.classList.add('is-visible');
-    });
-    const hide = () => circuit.classList.remove('is-visible');
-    banner.addEventListener('pointerleave', hide);
-    banner.addEventListener('pointercancel', hide);
-  }
   function philosophy(){return `<section class="philosophy"><span class="eyebrow accent">CREATIVE THINKING. BUSINESS IMPACT.</span><h2>Ideas That Inspire.<br><span class="gradient-text">Designs That Deliver.</span></h2><p lang="th">เปลี่ยนไอเดียให้เป็นงานสร้างสรรค์ที่ตอบโจทย์ธุรกิจ<br><span lang="en">Creative Design · Content · Motion · Digital Experiences</span></p><span class="signature" lang="th">เอกราช รูปงาม</span><p class="signature-caption">5+ Years of Creative Experience</p></section>`}
   function contactDetails(){
     const mail=profile.email&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email)?profile.email:null;
@@ -274,8 +240,6 @@
     activeCategory=categories.includes(params.get('category'))?params.get('category'):'All Projects';
     const views={home,work:workPage,services:servicesPage,about:aboutPage,ai:aiPage,contact:contactPage,project:()=>caseStudy(parts[1],params)};
     main.innerHTML=(views[route]||notFound)();
-    const heroBanner = main.querySelector('.hero-stage');
-    if (heroBanner) bindHeroCircuit(heroBanner);
     const sufLogo=main.querySelector('.brand-logo-image[alt="Sufcreate"]');
     if(sufLogo){sufLogo.src='assets/works/branding%20%26%20Logo/Suf%20create/logo%20suf%20create.jpg';sufLogo.alt='Suf Create'}
     const kingLongLogo=main.querySelector('.brand-logo-image[alt="King Long"]');
