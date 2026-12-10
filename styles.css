@@ -105,18 +105,22 @@ body:has(.hero-stage) {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse at 58% 45%, #aa28ff38, transparent 23%),
-    radial-gradient(ellipse at 83% 40%, #00bfff33, transparent 25%);
+  background: linear-gradient(112deg,
+    transparent 35%, #a747ff66 45%, #e1d0ffb3 49%,
+    #40d9ff99 52%, transparent 64%) 100% 50% / 260% 100% no-repeat;
+  mask-image: radial-gradient(ellipse at 75% 51%, #000 25%, transparent 57%);
+  mix-blend-mode: screen;
   opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero .hero-stage::before {
-    animation: hero-neon-breathe 4.8s ease-in-out;
+    animation: hero-neon-sweep 2.4s ease-out 2;
   }
 }
-@keyframes hero-neon-breathe {
-  50% { opacity: 1; }
+@keyframes hero-neon-sweep {
+  from { background-position: 100% 50%; opacity: 0; }
+  25%, 75% { opacity: 1; }
+  to { background-position: 0% 50%; opacity: 0; }
 }
 @media (max-width: 650px) {
   .hero .hero-stage {
