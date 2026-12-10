@@ -119,6 +119,29 @@
   }
   function education(){return `<section class="section container"><div class="background-grid"><div class="background-intro"><span class="eyebrow accent">EDUCATION & SKILLS</span><h2>My Background</h2><p>A thoughtful mix of visual communication, digital design and creative problem-solving.</p><div class="info-block"><div class="info-label">${icon('education')}<h3>Education</h3></div><p>${esc(profile.education||'Education details to be added.')} ${profile.education?'':'<span lang="th">รอเพิ่มข้อมูลการศึกษาที่ตรวจสอบแล้ว</span>'}</p></div><div class="info-block"><div class="info-label">${icon('brand')}<h3>Professional background</h3></div>${professionalExperience()}</div></div><div><div class="info-block"><h3>Design skills</h3><div class="tag-list">${profile.skills.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')}</div></div><div class="info-block"><h3>Software & tools</h3><div class="tag-list">${profile.tools.map(softwareTag).join('')}</div></div><p class="muted" style="font-size:11px;margin-top:22px">From the first idea to the last detail.<br><span lang="th">เชื่อมไอเดีย งานออกแบบ และการสื่อสารเข้าด้วยกัน</span></p></div></div></section>`}
   function processSection(){return `<section class="section process-section process-showcase"><div class="container"><div class="process-intro"><span class="eyebrow accent">HOW I WORK</span><h2 lang="th">กระบวนการทำงานสร้างสรรค์ของฉัน</h2><p lang="th">จากกลยุทธ์และแนวคิด สู่การสร้างสรรค์ผลงานที่ตอบโจทย์ทั้งด้านการออกแบบและเป้าหมายทางธุรกิจ</p></div><div class="process-card-grid">${steps.map((s,i)=>`<article class="process-card"><div class="process-card-icon">${icon(s.icon)}</div><div class="process-card-copy"><span class="step-number">${String(i+1).padStart(2,'0')}</span><h3>${esc(s.title)}</h3><p lang="th">${esc(s.thai)}</p></div></article>`).join('')}</div></div></section>`}
+  function bindHeroCircuit(banner) {
+    const motion = window.matchMedia('(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)');
+    banner.insertAdjacentHTML('afterbegin', `<div class="hero-circuit" aria-hidden="true">
+      <svg viewBox="0 0 280 180" fill="none" focusable="false">
+        <path d="M128 90H94L70 66H24 M128 80L105 57H85L64 36H36 M128 100L104 124H72L50 146H22"/>
+        <path d="M152 90H190L214 66H256 M152 80L175 57H198L219 36H244 M152 100L176 124H204L226 146H258"/>
+        <circle cx="140" cy="90" r="8"/>
+        <circle cx="24" cy="66" r="3"/><circle cx="36" cy="36" r="3"/><circle cx="22" cy="146" r="3"/>
+        <circle cx="256" cy="66" r="3"/><circle cx="244" cy="36" r="3"/><circle cx="258" cy="146" r="3"/>
+      </svg>
+    </div>`);
+    const circuit = banner.querySelector('.hero-circuit');
+    banner.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse' || !motion.matches) return;
+      const bounds = banner.getBoundingClientRect();
+      circuit.style.setProperty('--circuit-x', `${event.clientX - bounds.left}px`);
+      circuit.style.setProperty('--circuit-y', `${event.clientY - bounds.top}px`);
+      circuit.classList.add('is-visible');
+    });
+    const hide = () => circuit.classList.remove('is-visible');
+    banner.addEventListener('pointerleave', hide);
+    banner.addEventListener('pointercancel', hide);
+  }
   function philosophy(){return `<section class="philosophy"><span class="eyebrow accent">CREATIVE THINKING. BUSINESS IMPACT.</span><h2>Ideas That Inspire.<br><span class="gradient-text">Designs That Deliver.</span></h2><p lang="th">เปลี่ยนไอเดียให้เป็นงานสร้างสรรค์ที่ตอบโจทย์ธุรกิจ<br><span lang="en">Creative Design · Content · Motion · Digital Experiences</span></p><span class="signature" lang="th">เอกราช รูปงาม</span><p class="signature-caption">5+ Years of Creative Experience</p></section>`}
   function contactDetails(){
     const mail=profile.email&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email)?profile.email:null;
@@ -240,6 +263,8 @@
     activeCategory=categories.includes(params.get('category'))?params.get('category'):'All Projects';
     const views={home,work:workPage,services:servicesPage,about:aboutPage,ai:aiPage,contact:contactPage,project:()=>caseStudy(parts[1],params)};
     main.innerHTML=(views[route]||notFound)();
+    const heroBanner = main.querySelector('.hero-stage');
+    if (heroBanner) bindHeroCircuit(heroBanner);
     const sufLogo=main.querySelector('.brand-logo-image[alt="Sufcreate"]');
     if(sufLogo){sufLogo.src='assets/works/branding%20%26%20Logo/Suf%20create/logo%20suf%20create.jpg';sufLogo.alt='Suf Create'}
     const kingLongLogo=main.querySelector('.brand-logo-image[alt="King Long"]');

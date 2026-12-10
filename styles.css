@@ -100,6 +100,32 @@ body:has(.hero-stage) {
 }
 .hero .portfolio-word, .hero .portrait-stage { display: none; }
 .hero .hero-copy { margin: 0; padding: 70px 0 0 4%; }
+.hero-circuit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.hero-circuit.is-visible { opacity: 1; }
+.hero-circuit svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(170px, 24vw, 280px);
+  transform: translate(var(--circuit-x, 0px), var(--circuit-y, 0px)) translate(-50%, -50%);
+  stroke: #92eaff;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 5px #22b8f5);
+}
+.hero-circuit svg path:nth-child(2) { stroke: #cf9aff; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-circuit { display: none; }
+}
 @media (max-width: 650px) {
   .hero .hero-stage {
     min-height: 0;
