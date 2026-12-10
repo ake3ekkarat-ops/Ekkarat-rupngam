@@ -240,18 +240,6 @@
     activeCategory=categories.includes(params.get('category'))?params.get('category'):'All Projects';
     const views={home,work:workPage,services:servicesPage,about:aboutPage,ai:aiPage,contact:contactPage,project:()=>caseStudy(parts[1],params)};
     main.innerHTML=(views[route]||notFound)();
-    const banner = main.querySelector('.hero-stage');
-    if (banner) {
-      banner.insertAdjacentHTML('afterbegin', `<svg class="hero-neon" viewBox="0 0 1133 637" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <path pathLength="1" d="M0 444C135 503 260 541 389 511C479 489 541 464 610 451"/>
-        <path pathLength="1" d="M768 569C864 517 970 471 1133 447"/>
-      </svg><button type="button" class="hero-neon-toggle" lang="th" aria-pressed="false">พักแสงนีออน</button>`);
-      const toggle = banner.querySelector('.hero-neon-toggle');
-      toggle.addEventListener('click', () => {
-        const paused = banner.classList.toggle('hero-neon-paused');
-        toggle.setAttribute('aria-pressed', String(paused));
-      });
-    }
     const sufLogo=main.querySelector('.brand-logo-image[alt="Sufcreate"]');
     if(sufLogo){sufLogo.src='assets/works/branding%20%26%20Logo/Suf%20create/logo%20suf%20create.jpg';sufLogo.alt='Suf Create'}
     const kingLongLogo=main.querySelector('.brand-logo-image[alt="King Long"]');

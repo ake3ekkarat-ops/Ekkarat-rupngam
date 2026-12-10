@@ -94,56 +94,12 @@ body:has(.hero-stage) {
 /* Hero artwork supplied by the portfolio owner. */
 .hero .hero-stage {
   min-height: clamp(350px, 53vw, 660px);
-  isolation: isolate;
   display: flex;
   align-items: center;
   background: url("media-cc249af9efb0.png") center / cover no-repeat;
 }
 .hero .portfolio-word, .hero .portrait-stage { display: none; }
 .hero .hero-copy { margin: 0; padding: 70px 0 0 4%; }
-.hero-neon {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  fill: none;
-  color: #a855f7;
-  mix-blend-mode: screen;
-  opacity: .58;
-}
-.hero-neon path {
-  stroke: currentColor;
-  stroke-width: 7;
-  stroke-linecap: round;
-  stroke-dasharray: .12 1;
-  filter: blur(4px) drop-shadow(0 0 8px currentColor);
-  animation: hero-neon-trace 8s ease-in-out infinite alternate;
-}
-.hero-neon path + path { color: #19adf0; animation-direction: alternate-reverse; }
-.hero-neon-paused .hero-neon path { animation-play-state: paused; }
-@keyframes hero-neon-trace {
-  from { stroke-dashoffset: 0; }
-  to { stroke-dashoffset: -.88; }
-}
-.hero-neon-toggle {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  z-index: 4;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #0b0920e6;
-  color: #fff;
-  cursor: pointer;
-}
-.hero-neon-toggle[aria-pressed="true"] { border-color: var(--secondary); }
-@media (prefers-reduced-motion: reduce) {
-  .hero-neon, .hero-neon-toggle { display: none; }
-  .hero-neon path { animation: none; }
-}
 @media (max-width: 650px) {
   .hero .hero-stage {
     min-height: 0;
@@ -152,8 +108,6 @@ body:has(.hero-stage) {
     background-size: 100% auto;
   }
   .hero .hero-copy { padding: 20px 0; }
-  .hero-neon { height: auto; aspect-ratio: 1133 / 637; }
-  .hero-neon-toggle { top: 8px; bottom: auto; }
 }
 .software-tag { display: inline-flex; align-items: center; gap: 7px; }
 .software-logo, .software-logo b { display: inline-grid; place-items: center; width: 19px; height: 19px; flex: none; }
