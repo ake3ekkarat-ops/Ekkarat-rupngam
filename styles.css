@@ -91,6 +91,46 @@ body:has(.hero-stage) {
   .hero .hero-copy h1 { font-size: 32px; }
 }
 
+/* Glass surfaces for navigation and primary controls. */
+.site-header {
+  background: linear-gradient(180deg, #201943ee, #0a081eee);
+  border-bottom-color: #c7d4ff33;
+}
+.hero-buttons .button,
+.filter-bar .filter[aria-pressed="true"],
+.year-project-filters.wuthering-media-filters a[aria-current="page"] {
+  background: linear-gradient(145deg, #514483, #21445f);
+  border-color: #c7defa66;
+  box-shadow: inset 0 1px 0 #e5edff44, inset 0 -1px 0 #85baff20,
+    0 5px 16px #06041840;
+}
+.hero-buttons .button-secondary {
+  background: linear-gradient(145deg, #272441, #13162d);
+}
+@supports (backdrop-filter: blur(8px)) {
+  .site-header {
+    background: linear-gradient(180deg, #201943be, #0a081edb);
+    backdrop-filter: blur(16px) saturate(125%);
+  }
+  .hero-buttons .button {
+    background: linear-gradient(145deg, #514483d9, #21445fcb);
+    backdrop-filter: blur(10px) saturate(135%);
+  }
+  .hero-buttons .button-secondary {
+    background: linear-gradient(145deg, #272441b8, #13162dc9);
+  }
+}
+.hero-buttons .button:focus-visible,
+.filter:focus-visible,
+.wuthering-media-filters a:focus-visible {
+  outline: 2px solid #a1eaff;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-buttons .button { transition: none; }
+  .hero-buttons .button:hover { transform: none; }
+}
+
 /* Hero artwork supplied by the portfolio owner. */
 .hero .hero-stage {
   min-height: clamp(350px, 53vw, 660px);
